@@ -1,0 +1,29 @@
+
+
+ALTER DATABASE BackupDB
+SET SINGLE_USER WITH ROLLBACK IMMEDIATE;
+GO
+
+
+
+RESTORE DATABASE BackupDB
+WITH RECOVERY;
+GO
+
+ALTER DATABASE BackupDB
+SET MULTI_USER;
+GO
+
+
+
+SELECT
+    name,
+    state_desc,
+    recovery_model_desc
+FROM sys.databases
+WHERE name = 'BackupDB';
+GO
+
+DBCC CHECKDB ('BackupDB')
+WITH NO_INFOMSGS, ALL_ERRORMSGS;
+GO
